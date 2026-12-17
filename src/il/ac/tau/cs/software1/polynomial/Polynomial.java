@@ -73,8 +73,23 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		double[] a = this.coefficients.clone();
+		double[] b = polynomial.coefficients.clone();
+		int n = Math.max(a.length,b.length);
+		double[] newco = new double[n];
+		for (int i=0; i<n; i++){
+			double curr = 0;
+			if(i<a.length){
+				curr += a[i];
+			}
+			if(i<b.length){
+				curr += b[i];
+			}
+			newco[i] = curr;
+
+		}
+		
+		return new Polynomial(newco);
 	}
 
 	/*
@@ -83,8 +98,12 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] b = this.coefficients.clone();
+		for (int i=0; i<b.length; i++){
+			b[i] = b[i]*a;
+		}
+
+		return new Polynomial(b);
 	}
 
 	/*
